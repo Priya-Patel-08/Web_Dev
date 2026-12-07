@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABC Fun for Kids!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: "Comic Sans MS", "Chalkboard SE", "Arial Rounded MT Bold", sans-serif;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      min-height: 100vh;
+      text-align: center;
+      color: #333;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ff477e;
+      text-shadow: 2px 2px 0px #fff;
+      margin-bottom: 15px;
+    }
+
+    .display-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      max-width: 660px;
+      margin: 0 auto 25px auto;
+    }
+
+    .display-box {
+      background-color: #ffffff;
+      border: 6px solid #ffd166;
+      border-radius: 30px;
+      flex: 1;
+      max-width: 520px;
+      padding: 25px 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    .spell-btn {
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #fff;
+      background-color: #ff477e;
+      border: 4px solid #fff;
+      border-radius: 20px;
+      padding: 12px 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+      transition: transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .spell-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .spell-btn:active {
+      transform: scale(0.95);
+    }
+
+    @media (max-width: 650px) {
+      .display-wrapper {
+        flex-direction: column;
+      }
+      .display-box {
+        width: 100%;
+      }
+    }
+
+    .picture {
+      font-size: 6.5rem;
+      line-height: 1.15;
+      margin: 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .word {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #118ab2;
+      margin: 5px 0 0 0;
+    }
+
+    .hint {
+      font-size: 1.3rem;
+      color: #888;
+    }
+
+    .alphabet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+      gap: 14px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .alphabet-grid.colors-mode {
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 18px;
+    }
+
+    .alphabet-grid.shapes-mode {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .alphabet-grid.animals-mode {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .animal-btn {
+      background-color: #ffffff;
+      border: 4px solid #ffd166;
+      border-radius: 25px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s ease;
+    }
+
+    .animal-btn:hover {
+      transform: scale(1.07);
+    }
+
+    .animal-btn:active {
+      transform: translateY(4px);
+    }
+
+    .animal-btn svg {
+      width: 100px;
+      height: 100px;
+    }
+
+    .color-btn {
+      font-size: 1.7rem;
+      padding: 28px 12px;
+      border-radius: 25px;
+    }
+
+    .letter-btn {
+      font-family: inherit;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ffffff;
+      border: none;
+      border-radius: 20px;
+      padding: 16px 0;
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .letter-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .letter-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .side-buttons {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 100;
+    }
+
+    .mode-btn {
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #fff;
+      background-color: #6a4c93;
+      border: 4px solid #fff;
+      border-radius: 25px;
+      padding: 10px 18px;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .mode-btn:active {
+      transform: scale(0.96);
+    }
+
+    .range-btn {
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #fff;
+      background-color: #ff924c;
+      border: 4px solid #fff;
+      border-radius: 25px;
+      padding: 10px 24px;
+      margin-bottom: 18px;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+      display: none;
+    }
+
+    .range-btn:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 650px) {
+      .side-buttons {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+      }
+    }
+
+    .alphabet-grid.numbers-mode {
+      grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+      gap: 16px;
+    }
+
+    .number-btn {
+      font-size: 2.1rem;
+      padding: 20px 8px;
+      border-radius: 22px;
+    }
+
+    .shape-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .shape-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .shape-btn:active {
+      transform: scale(0.94);
+    }
+
+    .shape-btn svg {
+      width: 110px;
+      height: 110px;
+      filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.2));
+    }
+
+    .pop {
+      animation: popAnim 0.35s ease;
+    }
+
+    @keyframes popAnim {
+      0% { transform: scale(0.7); }
+      60% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="side-buttons">
+    <button class="mode-btn" style="background-color: #118ab2;" onclick="setMode('alphabet')">🔤 Learn ABCs</button>
+    <button class="mode-btn" style="background-color: #6a4c93;" onclick="setMode('colors')">🎨 Learn Colors</button>
+    <button class="mode-btn" style="background-color: #06d6a0;" onclick="setMode('numbers')">🔢 Learn 123s</button>
+    <button class="mode-btn" style="background-color: #ff924c;" onclick="setMode('shapes')">🔺 Learn Shapes</button>
+    <button class="mode-btn" style="background-color: #e63946;" onclick="setMode('animals')">🐾 Learn Animals</button>
+  </div>
+  <h1 id="pageTitle">🌈 ABC Learning Fun! 🌈</h1>
+
+  <div class="display-wrapper">
+    <div class="display-box" id="displayBox">
+      <div class="picture" id="picture">🎈</div>
+      <p class="word" id="word">Tap a letter!</p>
+    </div>
+    <button class="spell-btn" onclick="spellOutWord()">🗣️ Spell</button>
+  </div>
+
+  <button class="range-btn" id="rangeBtn" onclick="increaseNumberRange()">➕ Show up to 20</button>
+
+  <div class="alphabet-grid" id="alphabetGrid"></div>
+
+  <script>
+    const alphabetData = [
+      { letter: "A", word: "Apple", emoji: "🍎" },
+      { letter: "B", word: "Ball", emoji: "⚽" },
+      { letter: "C", word: "Cat", emoji: "🐱" },
+      { letter: "D", word: "Dog", emoji: "🐶" },
+      { letter: "E", word: "Elephant", emoji: "🐘" },
+      { letter: "F", word: "Fish", emoji: "🐟" },
+      { letter: "G", word: "Grapes", emoji: "🍇" },
+      { letter: "H", word: "Hat", emoji: "🎩" },
+      { letter: "I", word: "Ice Cream", emoji: "🍦" },
+      { letter: "J", word: "Juice", emoji: "🧃" },
+      { letter: "K", word: "Kite", emoji: "🪁" },
+      { letter: "L", word: "Lion", emoji: "🦁" },
+      { letter: "M", word: "Monkey", emoji: "🐵" },
+      { letter: "N", word: "Nest", emoji: "🪺" },
+      { letter: "O", word: "Orange", emoji: "🍊" },
+      { letter: "P", word: "Penguin", emoji: "🐧" },
+      { letter: "Q", word: "Queen", emoji: "👑" },
+      { letter: "R", word: "Rainbow", emoji: "🌈" },
+      { letter: "S", word: "Sun", emoji: "☀️" },
+      { letter: "T", word: "Tiger", emoji: "🐯" },
+      { letter: "U", word: "Umbrella", emoji: "☂️" },
+      { letter: "V", word: "Van", emoji: "🚐" },
+      { letter: "W", word: "Whale", emoji: "🐳" },
+      { letter: "X", word: "Xylophone", emoji: "🎹" },
+      { letter: "Y", word: "Yo-Yo", emoji: "🪀" },
+      { letter: "Z", word: "Zebra", emoji: "🦓" }
+    ];
+
+    const colorsData = [
+      { name: "Red", hex: "#ff4d4d", object: "Apple", emoji: "🍎" },
+      { name: "Blue", hex: "#1e90ff", object: "Whale", emoji: "🐳" },
+      { name: "Yellow", hex: "#ffd700", object: "Sun", emoji: "☀️", textDark: true },
+      { name: "Green", hex: "#38b000", object: "Frog", emoji: "🐸" },
+      { name: "Orange", hex: "#ff8c00", object: "Orange", emoji: "🍊" },
+      { name: "Purple", hex: "#8338ec", object: "Grapes", emoji: "🍇" },
+      { name: "Pink", hex: "#ff69b4", object: "Flower", emoji: "🌸" },
+      { name: "Brown", hex: "#8b4513", object: "Bear", emoji: "🐻" },
+      { name: "Black", hex: "#2b2d42", object: "Cat", emoji: "🐈‍⬛" },
+      { name: "White", hex: "#ffffff", object: "Cloud", emoji: "☁️", textDark: true }
+    ];
+
+    const shapesData = [
+      { name: "Circle", emoji: "⚪", svg: '<circle cx="50" cy="50" r="44"/>' },
+      { name: "Square", emoji: "🟦", svg: '<rect x="10" y="10" width="80" height="80" rx="8"/>' },
+      { name: "Triangle", emoji: "🔺", svg: '<polygon points="50,8 94,90 6,90"/>' },
+      { name: "Star", emoji: "⭐", svg: '<polygon points="50,5 63,35 95,38 71,60 78,92 50,75 22,92 29,60 5,38 37,35"/>' },
+      { name: "Heart", emoji: "❤️", svg: '<path d="M50,88 C20,68 6,48 6,30 C6,16 17,6 30,6 C39,6 46,11 50,18 C54,11 61,6 70,6 C83,6 94,16 94,30 C94,48 80,68 50,88 Z"/>' },
+      { name: "Diamond", emoji: "🔶", svg: '<polygon points="50,6 92,50 50,94 8,50"/>' },
+      { name: "Oval", emoji: "🥚", svg: '<ellipse cx="50" cy="50" rx="44" ry="30"/>' }
+    ];
+
+    const animalsData = [
+      {
+        name: "Cat",
+        svg: '<svg viewBox="0 0 120 120"><defs><radialGradient id="catG" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#ffd59e"/><stop offset="100%" stop-color="#ff9f43"/></radialGradient></defs><polygon points="20,50 28,12 52,34" fill="#ff9f43" stroke="#e67e22" stroke-width="2"/><polygon points="26,44 31,20 46,35" fill="#ffb8b8"/><polygon points="100,50 92,12 68,34" fill="#ff9f43" stroke="#e67e22" stroke-width="2"/><polygon points="94,44 89,20 74,35" fill="#ffb8b8"/><ellipse cx="60" cy="66" rx="40" ry="35" fill="url(#catG)" stroke="#e67e22" stroke-width="2.5"/><ellipse cx="44" cy="60" rx="7" ry="8" fill="#2d3436"/><ellipse cx="76" cy="60" rx="7" ry="8" fill="#2d3436"/><circle cx="42" cy="57" r="2.5" fill="#fff"/><circle cx="74" cy="57" r="2.5" fill="#fff"/><ellipse cx="34" cy="72" rx="6" ry="3.5" fill="#ff9ff3" opacity="0.7"/><ellipse cx="86" cy="72" rx="6" ry="3.5" fill="#ff9ff3" opacity="0.7"/><polygon points="55,70 65,70 60,76" fill="#ff6b81"/><path d="M51,78 Q60,86 69,78" stroke="#2d3436" stroke-width="2.5" stroke-linecap="round" fill="none"/><line x1="14" y1="64" x2="36" y2="67" stroke="#2d3436" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="73" x2="36" y2="72" stroke="#2d3436" stroke-width="2" stroke-linecap="round"/><line x1="106" y1="64" x2="84" y2="67" stroke="#2d3436" stroke-width="2" stroke-linecap="round"/><line x1="106" y1="73" x2="84" y2="72" stroke="#2d3436" stroke-width="2" stroke-linecap="round"/></svg>'
+      },
+      {
+        name: "Dog",
+        svg: '<svg viewBox="0 0 120 120"><ellipse cx="22" cy="62" rx="14" ry="30" transform="rotate(12 22 62)" fill="#7f4f24" stroke="#582f0e" stroke-width="2"/><ellipse cx="98" cy="62" rx="14" ry="30" transform="rotate(-12 98 62)" fill="#7f4f24" stroke="#582f0e" stroke-width="2"/><ellipse cx="60" cy="62" rx="38" ry="35" fill="#d4a373" stroke="#9c6644" stroke-width="2.5"/><ellipse cx="60" cy="75" rx="22" ry="16" fill="#faedcd"/><circle cx="44" cy="54" r="6.5" fill="#2d3436"/><circle cx="76" cy="54" r="6.5" fill="#2d3436"/><circle cx="42" cy="51" r="2.2" fill="#fff"/><circle cx="74" cy="51" r="2.2" fill="#fff"/><ellipse cx="60" cy="68" rx="9" ry="6.5" fill="#2d3436"/><ellipse cx="58" cy="66" rx="3" ry="1.5" fill="#fff" opacity="0.5"/><path d="M51,78 Q60,86 69,78" stroke="#2d3436" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M56,82 Q60,92 64,82" fill="#ff7675"/></svg>'
+      },
+      {
+        name: "Lion",
+        svg: '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="#d35400"/><circle cx="60" cy="18" r="12" fill="#e67e22"/><circle cx="90" cy="30" r="12" fill="#e67e22"/><circle cx="102" cy="60" r="12" fill="#e67e22"/><circle cx="90" cy="90" r="12" fill="#e67e22"/><circle cx="60" cy="102" r="12" fill="#e67e22"/><circle cx="30" cy="90" r="12" fill="#e67e22"/><circle cx="18" cy="60" r="12" fill="#e67e22"/><circle cx="30" cy="30" r="12" fill="#e67e22"/><circle cx="32" cy="34" r="10" fill="#f39c12"/><circle cx="88" cy="34" r="10" fill="#f39c12"/><circle cx="60" cy="62" r="32" fill="#fdcb6e" stroke="#e67e22" stroke-width="2"/><circle cx="47" cy="56" r="5.5" fill="#2d3436"/><circle cx="73" cy="56" r="5.5" fill="#2d3436"/><circle cx="45" cy="54" r="2" fill="#fff"/><circle cx="71" cy="54" r="2" fill="#fff"/><polygon points="54,66 66,66 60,73" fill="#d35400"/><path d="M51,77 Q60,84 69,77" stroke="#2d3436" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>'
+      },
+      {
+        name: "Elephant",
+        svg: '<svg viewBox="0 0 120 120"><ellipse cx="22" cy="58" rx="18" ry="30" fill="#74b9ff" stroke="#0984e3" stroke-width="2"/><ellipse cx="22" cy="58" rx="10" ry="20" fill="#fab1a0"/><ellipse cx="98" cy="58" rx="18" ry="30" fill="#74b9ff" stroke="#0984e3" stroke-width="2"/><ellipse cx="98" cy="58" rx="10" ry="20" fill="#fab1a0"/><circle cx="60" cy="56" r="33" fill="#a29bfe" stroke="#6c5ce7" stroke-width="2"/><circle cx="46" cy="48" r="5.5" fill="#2d3436"/><circle cx="74" cy="48" r="5.5" fill="#2d3436"/><circle cx="44" cy="46" r="2" fill="#fff"/><circle cx="72" cy="46" r="2" fill="#fff"/><path d="M54,60 Q54,96 72,96 Q80,96 77,86" stroke="#a29bfe" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M54,60 Q54,96 72,96 Q80,96 77,86" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.3"/></svg>'
+      },
+      {
+        name: "Frog",
+        svg: '<svg viewBox="0 0 120 120"><circle cx="36" cy="34" r="15" fill="#55efc4" stroke="#00b894" stroke-width="2"/><circle cx="84" cy="34" r="15" fill="#55efc4" stroke="#00b894" stroke-width="2"/><circle cx="36" cy="34" r="9" fill="#fff"/><circle cx="84" cy="34" r="9" fill="#fff"/><circle cx="36" cy="34" r="4.5" fill="#2d3436"/><circle cx="84" cy="34" r="4.5" fill="#2d3436"/><circle cx="34" cy="32" r="1.8" fill="#fff"/><circle cx="82" cy="32" r="1.8" fill="#fff"/><ellipse cx="60" cy="68" rx="42" ry="30" fill="#00b894" stroke="#00896b" stroke-width="2"/><ellipse cx="60" cy="76" rx="28" ry="18" fill="#81ecec"/><circle cx="30" cy="68" r="6" fill="#ff7675" opacity="0.75"/><circle cx="90" cy="68" r="6" fill="#ff7675" opacity="0.75"/><path d="M40,74 Q60,90 80,74" stroke="#2d3436" stroke-width="3" stroke-linecap="round" fill="none"/></svg>'
+      },
+      {
+        name: "Bear",
+        svg: '<svg viewBox="0 0 120 120"><circle cx="28" cy="30" r="15" fill="#6c4a2e" stroke="#4a321f" stroke-width="2"/><circle cx="92" cy="30" r="15" fill="#6c4a2e" stroke="#4a321f" stroke-width="2"/><circle cx="28" cy="30" r="8" fill="#e6ccb2"/><circle cx="92" cy="30" r="8" fill="#e6ccb2"/><circle cx="60" cy="64" r="38" fill="#8b5e3c" stroke="#582f0e" stroke-width="2.5"/><ellipse cx="60" cy="74" rx="18" ry="14" fill="#e6ccb2"/><circle cx="45" cy="54" r="5.5" fill="#2d3436"/><circle cx="75" cy="54" r="5.5" fill="#2d3436"/><circle cx="43" cy="52" r="2" fill="#fff"/><circle cx="73" cy="52" r="2" fill="#fff"/><ellipse cx="60" cy="68" rx="8" ry="5.5" fill="#2d3436"/><path d="M51,78 Q60,85 69,78" stroke="#2d3436" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>'
+      },
+      {
+        name: "Cow",
+        svg: '<svg viewBox="0 0 120 120"><ellipse cx="22" cy="42" rx="14" ry="8" transform="rotate(-20 22 42)" fill="#dfe6e9" stroke="#b2bec3" stroke-width="2"/><ellipse cx="98" cy="42" rx="14" ry="8" transform="rotate(20 98 42)" fill="#dfe6e9" stroke="#b2bec3" stroke-width="2"/><path d="M36,24 Q32,12 42,16" stroke="#fdcb6e" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M84,24 Q88,12 78,16" stroke="#fdcb6e" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="60" cy="60" r="36" fill="#ffffff" stroke="#b2bec3" stroke-width="2.5"/><ellipse cx="40" cy="46" rx="11" ry="9" fill="#2d3436"/><ellipse cx="80" cy="58" rx="9" ry="12" fill="#2d3436"/><ellipse cx="60" cy="78" rx="25" ry="16" fill="#fab1a0" stroke="#e17055" stroke-width="2"/><circle cx="46" cy="54" r="5" fill="#2d3436"/><circle cx="74" cy="54" r="5" fill="#2d3436"/><circle cx="44" cy="52" r="1.8" fill="#fff"/><circle cx="72" cy="52" r="1.8" fill="#fff"/><circle cx="51" cy="76" r="3.5" fill="#2d3436"/><circle cx="69" cy="76" r="3.5" fill="#2d3436"/><path d="M52,85 Q60,91 68,85" stroke="#2d3436" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>'
+      },
+      {
+        name: "Duck",
+        svg: '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="38" fill="#ffeaa7" stroke="#fdcb6e" stroke-width="2.5"/><path d="M54,22 Q60,10 68,22" stroke="#fdcb6e" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="45" cy="50" r="6" fill="#2d3436"/><circle cx="75" cy="50" r="6" fill="#2d3436"/><circle cx="43" cy="48" r="2" fill="#fff"/><circle cx="73" cy="48" r="2" fill="#fff"/><ellipse cx="34" cy="64" rx="6" ry="3.5" fill="#ff7675" opacity="0.6"/><ellipse cx="86" cy="64" rx="6" ry="3.5" fill="#ff7675" opacity="0.6"/><ellipse cx="60" cy="70" rx="20" ry="10" fill="#ff9f43" stroke="#e67e22" stroke-width="2"/><path d="M46,70 Q60,76 74,70" stroke="#d35400" stroke-width="2" fill="none"/></svg>'
+      },
+      {
+        name: "Tiger",
+        svg: '<svg viewBox="0 0 120 120"><circle cx="28" cy="30" r="13" fill="#ff9f43" stroke="#e67e22" stroke-width="2"/><circle cx="92" cy="30" r="13" fill="#ff9f43" stroke="#e67e22" stroke-width="2"/><circle cx="28" cy="30" r="6" fill="#2d3436"/><circle cx="92" cy="30" r="6" fill="#2d3436"/><ellipse cx="60" cy="62" rx="38" ry="35" fill="#ff9f43" stroke="#e67e22" stroke-width="2.5"/><path d="M54,28 L60,40 L66,28" fill="#2d3436"/><path d="M24,52 L36,56 L24,62" fill="#2d3436"/><path d="M96,52 L84,56 L96,62" fill="#2d3436"/><ellipse cx="60" cy="74" rx="18" ry="13" fill="#fff"/><circle cx="45" cy="56" r="5.5" fill="#2d3436"/><circle cx="75" cy="56" r="5.5" fill="#2d3436"/><circle cx="43" cy="54" r="2" fill="#fff"/><circle cx="73" cy="54" r="2" fill="#fff"/><polygon points="54,68 66,68 60,74" fill="#ff6b81"/><path d="M52,79 Q60,86 68,79" stroke="#2d3436" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>'
+      },
+      {
+        name: "Zebra",
+        svg: '<svg viewBox="0 0 120 120"><polygon points="30,40 36,14 48,32" fill="#fff" stroke="#2d3436" stroke-width="2"/><polygon points="90,40 84,14 72,32" fill="#fff" stroke="#2d3436" stroke-width="2"/><rect x="52" y="14" width="16" height="16" rx="4" fill="#2d3436"/><ellipse cx="60" cy="62" rx="34" ry="36" fill="#ffffff" stroke="#2d3436" stroke-width="2.5"/><path d="M30,46 L46,50 L30,56 Z" fill="#2d3436"/><path d="M90,46 L74,50 L90,56 Z" fill="#2d3436"/><path d="M28,62 L44,64 L28,69 Z" fill="#2d3436"/><path d="M92,62 L76,64 L92,69 Z" fill="#2d3436"/><ellipse cx="60" cy="78" rx="20" ry="14" fill="#b2bec3"/><circle cx="46" cy="54" r="5" fill="#2d3436"/><circle cx="74" cy="54" r="5" fill="#2d3436"/><circle cx="44" cy="52" r="1.8" fill="#fff"/><circle cx="72" cy="52" r="1.8" fill="#fff"/><circle cx="52" cy="76" r="3" fill="#2d3436"/><circle cx="68" cy="76" r="3" fill="#2d3436"/></svg>'
+      },
+      {
+        name: "Sheep",
+        svg: '<svg viewBox="0 0 120 120"><circle cx="60" cy="30" r="18" fill="#fff" stroke="#dfe6e9" stroke-width="2"/><circle cx="36" cy="40" r="18" fill="#fff" stroke="#dfe6e9" stroke-width="2"/><circle cx="84" cy="40" r="18" fill="#fff" stroke="#dfe6e9" stroke-width="2"/><circle cx="32" cy="66" r="18" fill="#fff" stroke="#dfe6e9" stroke-width="2"/><circle cx="88" cy="66" r="18" fill="#fff" stroke="#dfe6e9" stroke-width="2"/><circle cx="60" cy="84" r="18" fill="#fff" stroke="#dfe6e9" stroke-width="2"/><ellipse cx="22" cy="54" rx="12" ry="7" transform="rotate(-20 22 54)" fill="#2d3436"/><ellipse cx="98" cy="54" rx="12" ry="7" transform="rotate(20 98 54)" fill="#2d3436"/><ellipse cx="60" cy="62" rx="24" ry="26" fill="#2d3436"/><circle cx="50" cy="56" r="4.5" fill="#fff"/><circle cx="70" cy="56" r="4.5" fill="#fff"/><circle cx="50" cy="56" r="2.2" fill="#2d3436"/><circle cx="70" cy="56" r="2.2" fill="#2d3436"/><path d="M53,70 Q60,76 67,70" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>'
+      },
+      {
+        name: "Snake",
+        svg: '<svg viewBox="0 0 120 120"><path d="M24,90 Q16,66 44,66 Q72,66 72,48 Q72,30 50,34" stroke="#00b894" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M24,90 Q16,66 44,66 Q72,66 72,48 Q72,30 50,34" stroke="#55efc4" stroke-width="6" stroke-linecap="round" stroke-dasharray="6 10" fill="none"/><ellipse cx="44" cy="34" rx="18" ry="14" fill="#00b894" stroke="#00896b" stroke-width="2"/><circle cx="38" cy="28" r="4.5" fill="#fff"/><circle cx="50" cy="28" r="4.5" fill="#fff"/><circle cx="38" cy="28" r="2.2" fill="#2d3436"/><circle cx="50" cy="28" r="2.2" fill="#2d3436"/><path d="M26,36 L14,34 M26,36 L15,41" stroke="#ff4757" stroke-width="2.5" stroke-linecap="round"/></svg>'
+      }
+    ];
+
+    const colors = [
+      "#ff595e", "#ff924c", "#ffca3a", "#8ac926",
+      "#1982c4", "#6a4c93", "#ff477e", "#06d6a0"
+    ];
+
+    const grid = document.getElementById("alphabetGrid");
+    const pictureEl = document.getElementById("picture");
+    const wordEl = document.getElementById("word");
+    const displayBox = document.getElementById("displayBox");
+    const rangeBtn = document.getElementById("rangeBtn");
+    const pageTitle = document.getElementById("pageTitle");
+
+    let currentMode = "alphabet";
+    let maxNumber = 10;
+    let currentWordToSpell = "";
+
+    function speakWord(text) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.85;
+        utterance.pitch = 1.2;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    function triggerPop() {
+      displayBox.classList.remove("pop");
+      void displayBox.offsetWidth;
+      displayBox.classList.add("pop");
+    }
+
+    function spellOutWord() {
+      if (!currentWordToSpell || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+
+      const letters = currentWordToSpell.replace(/[^a-zA-Z]/g, "").split("");
+      letters.forEach(function(ch) {
+        const letterUtterance = new SpeechSynthesisUtterance(ch.toLowerCase());
+        letterUtterance.rate = 0.8;
+        letterUtterance.pitch = 1.2;
+        window.speechSynthesis.speak(letterUtterance);
+      });
+
+      const fullUtterance = new SpeechSynthesisUtterance(currentWordToSpell);
+      fullUtterance.rate = 0.85;
+      fullUtterance.pitch = 1.2;
+      window.speechSynthesis.speak(fullUtterance);
+    }
+
+    function showLetter(item) {
+      displayBox.style.borderColor = "#ffd166";
+      pictureEl.style.fontSize = "6.5rem";
+      pictureEl.textContent = item.emoji;
+      wordEl.textContent = item.letter + " for " + item.word;
+      currentWordToSpell = item.word;
+      triggerPop();
+      speakWord(item.word);
+    }
+
+    function showColor(item) {
+      displayBox.style.borderColor = item.hex === "#ffffff" ? "#ccc" : item.hex;
+      pictureEl.style.fontSize = "6.5rem";
+      pictureEl.textContent = item.emoji;
+      wordEl.textContent = item.name + " - " + item.object;
+      currentWordToSpell = item.name;
+      triggerPop();
+      speakWord(item.name);
+    }
+
+    function showShape(item) {
+      displayBox.style.borderColor = "#ff924c";
+      pictureEl.style.fontSize = "6.5rem";
+      pictureEl.textContent = item.emoji;
+      wordEl.textContent = item.name;
+      currentWordToSpell = item.name;
+      triggerPop();
+      speakWord(item.name);
+    }
+
+    function showAnimal(item) {
+      displayBox.style.borderColor = "#e63946";
+      pictureEl.innerHTML = item.svg.replace('<svg ', '<svg style="width:130px;height:130px;" ');
+      wordEl.textContent = item.name;
+      currentWordToSpell = item.name;
+      triggerPop();
+      speakWord(item.name);
+    }
+
+    function numberToWords(num) {
+      const ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine",
+                    "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen",
+                    "Seventeen", "Eighteen", "Nineteen"];
+      const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+
+      if (num === 100) return "One Hundred";
+      if (num < 20) return ones[num];
+      const tenPart = tens[Math.floor(num / 10)];
+      const onePart = ones[num % 10];
+      return onePart ? tenPart + "-" + onePart : tenPart;
+    }
+
+    function showNumber(num) {
+      displayBox.style.borderColor = "#06d6a0";
+      if (num <= 5) {
+        pictureEl.style.fontSize = "4.2rem";
+      } else if (num <= 20) {
+        pictureEl.style.fontSize = "2.5rem";
+      } else if (num <= 50) {
+        pictureEl.style.fontSize = "1.7rem";
+      } else {
+        pictureEl.style.fontSize = "1.35rem";
+      }
+      pictureEl.innerHTML = "<span>⭐</span>".repeat(num);
+      const spelling = numberToWords(num);
+      wordEl.textContent = num + " - " + spelling;
+      currentWordToSpell = spelling;
+      triggerPop();
+      speakWord(spelling);
+    }
+
+    function renderGrid() {
+      grid.innerHTML = "";
+      grid.classList.remove("colors-mode", "numbers-mode", "shapes-mode", "animals-mode");
+      if (currentMode === "alphabet") {
+        rangeBtn.style.display = "none";
+        alphabetData.forEach(function(item, index) {
+          const btn = document.createElement("button");
+          btn.className = "letter-btn";
+          btn.textContent = item.letter;
+          btn.style.backgroundColor = colors[index % colors.length];
+          btn.onclick = function() {
+            showLetter(item);
+          };
+          grid.appendChild(btn);
+        });
+      } else if (currentMode === "colors") {
+        rangeBtn.style.display = "none";
+        grid.classList.add("colors-mode");
+        colorsData.forEach(function(item) {
+          const btn = document.createElement("button");
+          btn.className = "letter-btn color-btn";
+          btn.textContent = item.name;
+          btn.style.backgroundColor = item.hex;
+          if (item.textDark) {
+            btn.style.color = "#333";
+          }
+          btn.onclick = function() {
+            showColor(item);
+          };
+          grid.appendChild(btn);
+        });
+      } else if (currentMode === "shapes") {
+        rangeBtn.style.display = "none";
+        grid.classList.add("shapes-mode");
+        shapesData.forEach(function(item, index) {
+          const btn = document.createElement("button");
+          btn.className = "shape-btn";
+          btn.setAttribute("aria-label", item.name);
+          const fill = colors[index % colors.length];
+          btn.innerHTML = '<svg viewBox="0 0 100 100" fill="' + fill + '" stroke="#fff" stroke-width="4">' + item.svg + '</svg>';
+          btn.onclick = function() {
+            showShape(item);
+          };
+          grid.appendChild(btn);
+        });
+      } else if (currentMode === "animals") {
+        rangeBtn.style.display = "none";
+        grid.classList.add("animals-mode");
+        animalsData.forEach(function(item) {
+          const btn = document.createElement("button");
+          btn.className = "animal-btn";
+          btn.setAttribute("aria-label", item.name);
+          btn.innerHTML = item.svg;
+          btn.onclick = function() {
+            showAnimal(item);
+          };
+          grid.appendChild(btn);
+        });
+      } else {
+        rangeBtn.style.display = "inline-block";
+        grid.classList.add("numbers-mode");
+        for (let i = 1; i <= maxNumber; i++) {
+          const btn = document.createElement("button");
+          btn.className = "letter-btn number-btn";
+          btn.textContent = i;
+          btn.style.backgroundColor = colors[(i - 1) % colors.length];
+          btn.onclick = function() {
+            showNumber(i);
+          };
+          grid.appendChild(btn);
+        }
+      }
+    }
+
+    function increaseNumberRange() {
+      if (maxNumber < 100) {
+        maxNumber += 10;
+      } else {
+        maxNumber = 10;
+      }
+      if (maxNumber < 100) {
+        rangeBtn.textContent = "➕ Show up to " + (maxNumber + 10);
+      } else {
+        rangeBtn.textContent = "🔄 Back to 10";
+      }
+      renderGrid();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      currentWordToSpell = "";
+      pictureEl.style.fontSize = "6.5rem";
+      displayBox.style.borderColor = "#ffd166";
+
+      if (mode === "colors") {
+        pageTitle.textContent = "🎨 Color Learning Fun! 🎨";
+        pictureEl.textContent = "🌈";
+        wordEl.textContent = "Tap a color!";
+      } else if (mode === "numbers") {
+        pageTitle.textContent = "🔢 Number Learning Fun! 🔢";
+        pictureEl.textContent = "⭐";
+        wordEl.textContent = "Tap a number!";
+      } else if (mode === "shapes") {
+        pageTitle.textContent = "🔺 Shape Learning Fun! 🔺";
+        pictureEl.textContent = "🔶";
+        wordEl.textContent = "Tap a shape!";
+      } else if (mode === "animals") {
+        pageTitle.textContent = "🐾 Animal Learning Fun! 🐾";
+        pictureEl.textContent = "🐾";
+        wordEl.textContent = "Tap an animal!";
+      } else {
+        pageTitle.textContent = "🌈 ABC Learning Fun! 🌈";
+        pictureEl.textContent = "🎈";
+        wordEl.textContent = "Tap a letter!";
+      }
+      renderGrid();
+    }
+
+    renderGrid();
+  </script>
+
+</body>
+</html>
