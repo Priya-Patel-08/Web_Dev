@@ -1,0 +1,136 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: black;
+}
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    height: 4vw;
+    background-color: black;
+    align-items: center;
+    padding: 0 1.5vw;
+    border-bottom: 1px solid white;
+}
+.top-nav  #bars {
+    color: white;
+    font-size: 2.5vh;
+}
+input {
+    width: 35vw;
+    background-color: transparent;
+    border: none;
+    color: white;
+}
+.search {
+    display: flex;
+    align-items: center;
+}
+.search #search {
+    border: 1px solid hsl(0, 0%, 18.82%);
+    border-radius: 0 40px 40px 0;
+    height: 2.5vw;
+    width: 4vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #222222;
+    color: white;
+    font-size: 1.5vw;
+}
+.search #mic {
+    color: white;
+    background-color: #222222;
+    border: 1px solid hsl(0, 0%, 18.82%);
+    border-radius: 50%;
+    height: 2.5vw;
+    width: 2.5vw;
+    margin-left: 1vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5vh;
+}
+.search-bar {
+    background-color: hsl(0, 0%, 7%);
+    box-shadow: none;
+    border: 1px solid hsl(0, 0%, 18.82%);
+    border-radius: 40px 0 0 40px;
+    height: 2.5vw;
+    display: flex;
+    align-items: center;
+    padding: 0 1vw;
+
+}
+.sign-in {
+    display: flex;
+    align-items: center;
+    gap: 1vw;
+}
+.top-nav #profile {
+    color: rgb(59, 161, 238); 
+    font-size: 2vw;
+}
+.top-nav #menu {
+    color: white;
+    font-size: 1.5vw;
+}
+.top-nav button {
+    color: rgb(59, 161, 238);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color: hsl(0, 0%, 7%);
+    box-shadow: none;
+    border: 1px solid hsl(0, 0%, 18.82%);
+    border-radius: 40px;
+    height: 2.75vw;
+    padding: 0 0.75vw;
+}
+.top-nav button:hover {
+    background-color:  rgb(121, 172, 211, 0.4);
+}
+#youtube-logo {
+    color: red;
+    font-size: 2vw;
+}
+.left {
+    display: flex;
+    align-items: center;
+    gap: 1vw;
+}
+.left span {
+    color: white;
+    font-size: 1.5vw;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    font-family: oswald, sans-serif;
+}
+.main {
+    display: flex;
+    height: 93.5vw;
+    padding: 0.5vw;
+    justify-content: space-evenly;
+}
+.video {
+    width: 68vw;
+    border: 1px solid hsl(0, 0%, 18.82%);
+    border-radius: 10px;
+    height: 39.375vw;
+}
+.aside {
+    width: 28vw;
+    border: 1px solid hsl(0, 0%, 18.82%);
+    border-radius: 10px;
+    padding: 0.5vw;
+}
+.vid {
+    width: 60%;
+    aspect-ratio: 16/9;
+    border: 1px solid hsl(0, 0%, 18.82%);
+    margin-bottom: 0.5vw;
+
+}
